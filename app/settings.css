@@ -81,8 +81,35 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
-.activate {
-  width: 100%;
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.choice {
+  display: grid;
+  min-height: 84px;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 8px 4px;
+  background: #fff;
+}
+
+.choice span {
+  font-family: "M3Lsh Lalezar", system-ui, sans-serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.choice[aria-pressed="true"] {
+  background: #ffd44d;
+}
+
+.choice kbd {
+  padding: 3px 8px;
 }
 
 .status {

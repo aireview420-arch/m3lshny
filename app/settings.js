@@ -11,23 +11,46 @@ const controls = {
   animation: document.getElementById("animation")
 };
 
-const editionSelect = document.getElementById("edition");
+const choiceButtons = [...document.querySelectorAll(".choice")];
 let recordingShortcut = false;
 
 window.m3lsh.getSettings().then((settings) => {
   controls.speech.checked = settings.speech;
   controls.animation.checked = settings.animation;
-  editionSelect.value = settings.edition;
+  markChoice(settings.edition);
   shortcutLabel.textContent = settings.shortcut;
   shortcutHint.textContent = settings.shortcutRegistered
     ? "Ready whenever M3Lsh is open."
     : "That shortcut is unavailable. Choose another one.";
 });
 
-document.getElementById("activate").addEventListener("click", () => {
+const STATUS = {
+  ar: "معلش only. Your shortcut now says معلش.",
+  en: "FUUUCK only. Your shortcut now swears.",
+  both: "Both. Your shortcut picks one at random."
+};
+
+function markChoice(edition) {
+  for (const button of choiceButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.edition === edition));
+  }
+}
+
+// Picking a voice saves it for the shortcut and shows a card straight away.
+async function choose(edition) {
+  const result = await window.m3lsh.setPreference("edition", edition);
+  if (!result.ok) {
+    status.textContent = result.message;
+    return;
+  }
+  markChoice(edition);
+  status.textContent = STATUS[edition];
   window.m3lsh.showReminder();
-  status.textContent = "A little معلش is on its way.";
-});
+}
+
+for (const button of choiceButtons) {
+  button.addEventListener("click", () => choose(button.dataset.edition));
+}
 
 testSpeechButton.addEventListener("click", async () => {
   testSpeechButton.disabled = true;
@@ -59,11 +82,6 @@ for (const [key, control] of Object.entries(controls)) {
   });
 }
 
-editionSelect.addEventListener("change", async () => {
-  const result = await window.m3lsh.setPreference("edition", editionSelect.value);
-  status.textContent = result.ok ? "Preference saved on this PC." : result.message;
-});
-
 recordButton.addEventListener("click", () => {
   recordingShortcut = true;
   recordButton.textContent = "Press keys…";
@@ -71,7 +89,12 @@ recordButton.addEventListener("click", () => {
 });
 
 window.addEventListener("keydown", async (event) => {
-  if (!recordingShortcut) return;
+  if (!recordingShortcut) {
+    const plain = !event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey;
+    const button = choiceButtons[["1", "2", "3"].indexOf(event.key)];
+    if (plain && !event.repeat && button) choose(button.dataset.edition);
+    return;
+  }
   event.preventDefault();
   event.stopPropagation();
 

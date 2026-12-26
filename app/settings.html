@@ -14,7 +14,11 @@
         <p class="intro">“It’s okay.” Take a breath. Try again.</p>
       </header>
 
-      <button class="activate" id="activate" type="button">Send a little معلش</button>
+      <div class="choices" role="group" aria-label="Choose what the stamp says">
+        <button class="choice" data-edition="ar" type="button" aria-pressed="false"><kbd>1</kbd><span lang="ar" dir="rtl">معلش</span></button>
+        <button class="choice" data-edition="en" type="button" aria-pressed="false"><kbd>2</kbd><span>FUUUCK</span></button>
+        <button class="choice" data-edition="both" type="button" aria-pressed="false"><kbd>3</kbd><span>Both</span></button>
+      </div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
 
       <section aria-labelledby="settings-title">
@@ -25,17 +29,6 @@
             <small>Say it out loud with every card</small>
           </span>
           <input id="speech" type="checkbox">
-        </label>
-        <label class="setting">
-          <span>
-            <strong>Cards</strong>
-            <small>The English ones swear</small>
-          </span>
-          <select id="edition">
-            <option value="both">Both</option>
-            <option value="ar">معلش</option>
-            <option value="en">FUUUCK</option>
-          </select>
         </label>
         <label class="setting">
           <span>

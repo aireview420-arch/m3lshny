@@ -23,7 +23,7 @@ A tiny Windows app for when the code breaks, the client wants "one small edit", 
 
 4. Press **Alt+Shift+M** whenever life happens.
 
-After the first run, double-click `launch-m3lsh.cmd` to open it. Keep the window open (minimized is fine): closing it quits the app. In that window you can choose **Both**, **معلش** only or **FUUUCK** only (the English cards swear, so pick معلش for the office), change the shortcut, and turn off the voice or animation.
+After the first run, double-click `launch-m3lsh.cmd` to open it. Keep the window open (minimized is fine): closing it quits the app. In that window, press **1** for معلش, **2** for FUUUCK or **3** for both (the English cards swear, so use 1 at the office). You can also change the shortcut and turn off the voice or animation.
 
 ## Add your own jokes
 
