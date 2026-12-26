@@ -35,7 +35,7 @@ Got a good one? Open a pull request.
 
 Record yourself saying "معلش" and save it as `voices/m3lsh.mp3`, or the English word as `voices/fuuuck.mp3` (`.wav`, `.m4a` and `.ogg` also work). To give one card its own sound, name a recording after its `id`, for example `voices/semicolon.mp3`.
 
-Want your accent in the app? Pull requests are welcome. Only submit your own voice, or one whose owner agreed in writing to a public release. No clones or impressions of real people. The included معلش voice is AI-generated; the English cards use your Windows voice.
+Want your accent in the app? Pull requests are welcome. Only submit your own voice, or one whose owner agreed in writing to a public release. No clones or impressions of real people. The included voices are AI-generated.
 
 ## Privacy
 
