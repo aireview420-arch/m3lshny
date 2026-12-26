@@ -1,0 +1,192 @@
+@font-face {
+  font-family: "M3Lsh Lalezar";
+  src: url("../assets/Lalezar-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #172554;
+  background: #fffdf7;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  padding: 22px 24px;
+}
+
+header {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+
+h1 {
+  margin: 0;
+  color: #172554;
+  font-family: "M3Lsh Lalezar", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", sans-serif;
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.intro {
+  margin: 4px 0 17px;
+  color: #334155;
+  font-size: 13px;
+}
+
+button {
+  min-height: 42px;
+  border: 2px solid #172554;
+  border-radius: 12px;
+  background: #ffd44d;
+  color: #172554;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #172554;
+}
+
+button:hover {
+  background: #ffdf70;
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #172554;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.activate {
+  width: 100%;
+}
+
+.status {
+  min-height: 18px;
+  margin: 8px 0 2px;
+  color: #334155;
+  font-size: 12px;
+}
+
+section {
+  padding-top: 7px;
+}
+
+h2 {
+  margin: 5px 0 8px;
+  font-size: 13px;
+}
+
+.setting {
+  display: flex;
+  min-height: 53px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #e2e8f0;
+  cursor: pointer;
+}
+
+.setting span {
+  display: grid;
+  gap: 2px;
+}
+
+.setting strong {
+  font-size: 13px;
+}
+
+.setting small {
+  color: #475569;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.setting input {
+  width: 18px;
+  height: 18px;
+  accent-color: #1d4ed8;
+  flex: 0 0 auto;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 10px;
+}
+
+kbd {
+  padding: 6px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #f1f5f9;
+  font: 650 12px/1.2 ui-monospace, monospace;
+}
+
+.secondary {
+  min-height: 34px;
+  padding: 0 13px;
+  border-width: 1px;
+  background: #fff;
+  box-shadow: 0 2px 0 #172554;
+}
+
+.hint {
+  min-height: 16px;
+  margin: 7px 0 0;
+  color: #475569;
+  font-size: 11px;
+}
+
+.sound-hint {
+  max-width: 185px;
+  margin: 0;
+}
+
+.secondary:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

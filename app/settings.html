@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>M3Lsh — معلش</title>
+    <link rel="stylesheet" href="settings.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">A little room to breathe</p>
+        <h1 lang="ar" dir="rtl">معلش</h1>
+        <p class="intro">“It’s okay.” Take a breath. Try again.</p>
+      </header>
+
+      <button class="activate" id="activate" type="button">Send a little معلش</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section aria-labelledby="settings-title">
+        <h2 id="settings-title">Your preferences</h2>
+        <label class="setting">
+          <span>
+            <strong>Speak it</strong>
+            <small>Say it out loud with every card</small>
+          </span>
+          <input id="speech" type="checkbox">
+        </label>
+        <label class="setting">
+          <span>
+            <strong>Cards</strong>
+            <small>The English ones swear</small>
+          </span>
+          <select id="edition">
+            <option value="both">Both</option>
+            <option value="ar">معلش</option>
+            <option value="en">FUUUCK</option>
+          </select>
+        </label>
+        <label class="setting">
+          <span>
+            <strong>Pop animation</strong>
+            <small>The reminder drifts across your desktop</small>
+          </span>
+          <input id="animation" type="checkbox">
+        </label>
+      </section>
+
+      <section aria-labelledby="shortcut-title">
+        <h2 id="shortcut-title">Desktop shortcut</h2>
+        <div class="shortcut-row">
+          <kbd id="shortcut">Alt+Shift+M</kbd>
+          <button class="secondary" id="record-shortcut" type="button">Change</button>
+        </div>
+        <p class="hint" id="shortcut-hint">Choose two modifiers plus a key to avoid stealing common shortcuts.</p>
+      </section>
+
+      <section aria-labelledby="sound-title">
+        <h2 id="sound-title">Sound check</h2>
+        <div class="shortcut-row">
+          <p class="hint sound-hint" id="sound-hint">Try the voice and check your speaker volume.</p>
+          <button class="secondary" id="test-speech" type="button">Play test</button>
+        </div>
+      </section>
+
+      <footer>
+        Private by design. Preferences stay on this PC.
+      </footer>
+    </main>
+    <script src="settings.js"></script>
+  </body>
+</html>

@@ -1,0 +1,169 @@
+@font-face {
+  font-family: "M3Lsh Lalezar";
+  src: url("../assets/Lalezar-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.stage {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: transparent;
+}
+
+.stamp {
+  position: relative;
+  display: flex;
+  width: 292px;
+  height: 184px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 7px double #a52d33;
+  border-radius: 18px;
+  outline: 2px solid #a52d33;
+  outline-offset: 5px;
+  background:
+    radial-gradient(circle at 15% 20%, rgb(165 45 51 / 5%) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 68%, rgb(165 45 51 / 5%) 0 1px, transparent 1.5px),
+    #fff8ee;
+  background-size: 8px 8px, 11px 11px, auto;
+  box-shadow: 0 9px 0 #78252b, 0 17px 30px rgb(15 23 42 / 22%);
+  color: #8f2930;
+  transform: rotate(-7deg) scale(.4);
+  opacity: 0;
+  text-align: center;
+}
+
+.stamp::after {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgb(165 45 51 / 55%);
+  border-radius: 9px;
+  content: "";
+  pointer-events: none;
+}
+
+.word {
+  position: relative;
+  z-index: 1;
+  margin-top: -3px;
+  color: #172554;
+  font-family: "M3Lsh Lalezar", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", sans-serif;
+  font-size: 75px;
+  font-weight: 400;
+  line-height: 1.1;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.stamp-label,
+.stamp-note {
+  position: relative;
+  z-index: 1;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .19em;
+}
+
+.stamp-label {
+  padding-bottom: 4px;
+}
+
+.stamp-note {
+  margin-top: -1px;
+  padding: 4px 10px;
+  border-top: 1px solid #a52d33;
+  border-bottom: 1px solid #a52d33;
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+.stamp-small {
+  z-index: 1;
+  margin-top: 5px;
+  color: #172554;
+  font-family: "M3Lsh Lalezar", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", sans-serif;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.spark {
+  position: absolute;
+  z-index: 2;
+  color: #a52d33;
+  font: 700 28px/1 system-ui, sans-serif;
+}
+
+.spark-one {
+  top: -20px;
+  left: -13px;
+  transform: rotate(-14deg);
+}
+
+.spark-two {
+  right: -15px;
+  bottom: -18px;
+  font-size: 23px;
+  transform: rotate(17deg);
+}
+
+.pop .stamp {
+  animation: pop-in 520ms cubic-bezier(.18, .9, .22, 1.25) forwards;
+}
+
+.static .stamp {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-18deg) scale(1.5);
+    filter: blur(2px);
+  }
+  58% {
+    opacity: 1;
+    transform: rotate(3deg) scale(.92);
+    filter: blur(0);
+  }
+  78% {
+    opacity: 1;
+    transform: rotate(-9deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-7deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop .stamp {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.english .word {
+  direction: ltr;
+  font-size: 68px;
+}

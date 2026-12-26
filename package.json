@@ -1,0 +1,14 @@
+{
+  "name": "m3lsh",
+  "version": "1.0.0",
+  "description": "A little Arabic 'it's okay' reminder for your Windows desktop.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "electron": "^45.8.2"
+  }
+}
